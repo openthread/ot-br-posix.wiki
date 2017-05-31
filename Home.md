@@ -4,6 +4,10 @@ Welcome to the OpenThread Border Router wiki!
 
 OpenThread Border Router is an implementation of **Border Router** role of Thread networking protocol, which provides connectivity of devices in Thread Network to other devices in external networks.
 
+<img src="https://gist.githubusercontent.com/beriberikix/f0b0650193846692db75ba3e75a9a11c/raw/4d4e4a721b1c329381efef8259fc3a3185068249/borderrouter_webui.png" alt="Management Web UI" width="640px">
+
+_Border Router Management UI_
+
 # Features
 
 * Web GUI to manage Thread network
