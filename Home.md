@@ -22,6 +22,9 @@ OpenThread Border Router is an implementation of **Border Router** role of Threa
 ```sh
 # build tools
 sudo apt-get install -y build-essential ctags doxygen autoconf-archive libtool autoconf cmake
+curl -sL https://deb.nodesource.com/setup_7.x | sudo -E bash -
+sudo apt-get install -y nodejs
+sudo npm -g install bower
 # mDNS dependencies
 sudo apt-get install -y libavahi-common-dev libavahi-core-dev
 # border-agent dependencies
@@ -40,11 +43,11 @@ sudo make install
 ## Run
 
 ```sh
-sudo systemctl start wpantund br-ba br-web-mdns
+sudo systemctl start wpantund otbr-agent otbr-web
 ```
 
 ## Start at boot
 
 ```sh
-sudo systemctl enable wpantund br-ba br-web-mdns
+sudo systemctl enable wpantund otbr-agent otbr-web
 ```
