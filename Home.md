@@ -25,12 +25,11 @@ _Border Router Management UI_
 
 ```sh
 # build tools
-sudo apt-get install -y build-essential ctags doxygen autoconf-archive libtool autoconf cmake
-curl -sL https://deb.nodesource.com/setup_7.x | sudo -E bash -
-sudo apt-get install -y nodejs
-sudo npm -g install bower
+sudo apt-get install -y build-essential ctags doxygen autoconf-archive libtool autoconf cmake avahi-daemon
+# build dependencies
+sudo apt-get install -y libboost-dev libboost-filesystem-dev libboost-system-dev
 # mDNS dependencies
-sudo apt-get install -y libavahi-common-dev libavahi-client-dev avahi-daemon
+sudo apt-get install -y libavahi-common-dev libavahi-client-dev
 # border-agent dependencies
 sudo apt-get install -y dbus libdbus-1-dev
 ```
