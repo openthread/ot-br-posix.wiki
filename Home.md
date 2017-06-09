@@ -30,7 +30,7 @@ curl -sL https://deb.nodesource.com/setup_7.x | sudo -E bash -
 sudo apt-get install -y nodejs
 sudo npm -g install bower
 # mDNS dependencies
-sudo apt-get install -y libavahi-common-dev libavahi-core-dev
+sudo apt-get install -y libavahi-common-dev libavahi-client-dev avahi-daemon
 # border-agent dependencies
 sudo apt-get install -y dbus libdbus-1-dev
 ```
