@@ -32,6 +32,12 @@ sudo apt-get install -y libboost-dev libboost-filesystem-dev libboost-system-dev
 sudo apt-get install -y libavahi-common-dev libavahi-client-dev
 # border-agent dependencies
 sudo apt-get install -y dbus libdbus-1-dev
+# wpantund
+git clone --depth 1 https://github.com/openthread/wpantund.git
+cd wpantund
+./bootstrap.sh
+./configure --prefix=/usr --sysconf=/etc --disable-ncp-dummy --enable-static-link-ncp-plugin=spinel
+make && make install
 ```
 
 ## Build
