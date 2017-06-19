@@ -19,44 +19,35 @@ _Border Router Management UI_
 * Border Agent
 * Web Service
 
-# Installation
+# Get started
 
-## Dependencies
+We follow philosophy of [Scripts to Rule Them All](https://github.com/github/scripts-to-rule-them-all). Validated platforms include:
+
+* Raspberry Pi 3B (running recent [Raspbian Jessie Lite](https://www.raspberrypi.org/downloads/raspbian/))
+
+## Build and Install
 
 ```sh
-# build tools
-sudo apt-get install -y build-essential ctags doxygen autoconf-archive libtool autoconf cmake avahi-daemon
-# build dependencies
-sudo apt-get install -y libboost-dev libboost-filesystem-dev libboost-system-dev
-# mDNS dependencies
-sudo apt-get install -y libavahi-common-dev libavahi-client-dev
-# border-agent dependencies
-sudo apt-get install -y dbus libdbus-1-dev
-# wpantund
-git clone --depth 1 https://github.com/openthread/wpantund.git
-cd wpantund
-./bootstrap.sh
-./configure --prefix=/usr --sysconf=/etc --disable-ncp-dummy --enable-static-link-ncp-plugin=spinel
-make && make install
+# Install dependencies
+./script/bootstrap
+
+# Build and install border router and wpantund
+./script/setup
 ```
 
-## Build
+## Configure
 
-```sh
-./bootstrap
-./configure --prefix=/usr --sysconfdir=/etc
-make
-sudo make install
+Edit `/etc/wpantund.conf` according to the comments. Basically only path to NCP's serial port is required. Plug in the NCP mode OpenThread
+device and check the corresponding device file of it. Here's an example when the device's serial port is `/dev/ttyUSB0`.
+
+```
+Config:NCP:SocketPath "/dev/ttyUSB0"
 ```
 
-## Run
+## Start services
+
+All border router services will be automatically started on next boot. Or you can start immediately by:
 
 ```sh
-sudo systemctl start wpantund otbr-agent otbr-web
-```
-
-## Start at boot
-
-```sh
-sudo systemctl enable wpantund otbr-agent otbr-web
+./script/server
 ```
