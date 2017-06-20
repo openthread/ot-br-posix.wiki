@@ -25,6 +25,18 @@ We follow philosophy of [Scripts to Rule Them All](https://github.com/github/scr
 
 * Raspberry Pi 3B (running recent [Raspbian Jessie Lite](https://www.raspberrypi.org/downloads/raspbian/))
 
+## Prepare OpenThread
+
+For example, build OpenThread for CC2538
+
+```sh
+git clone https://github.com/openthread/openthread.git
+cd openthread
+# Enable required features
+make -f examples/Makefile-cc2538 TMF_PROXY=1 BORDER_ROUTER=1 DISABLE_DOC=1 JOINER=1
+```
+Then follow the [Guide](https://github.com/openthread/openthread/blob/master/examples/platforms/cc2538/README.md) to get and flash firmware.
+
 ## Build and Install
 
 ```sh
