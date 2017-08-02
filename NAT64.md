@@ -17,7 +17,7 @@ dynamic-pool|A IPv6 network, required to allow Tayga map IPv6 to IPv4.
 
 ### Simple configure
 
-Configure as following,
+Assuming we have full control to `192.168.0.0/16`, configure as following,
 
 * Set `prefix` to the Well-Known Prefix `64:ff9b::/96`
 * Set `ipv6-addr` to an IPv6 address not included in `prefix`, e.g. `fdaa:bb:1::1`
